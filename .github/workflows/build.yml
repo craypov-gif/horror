@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o horror-mod-1.20.1.zip
+      - run: sed -i 's/p.removeCommandTag("horror_held")/p.getCommandTags().remove("horror_held")/' src/main/java/com/horror/Director.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
